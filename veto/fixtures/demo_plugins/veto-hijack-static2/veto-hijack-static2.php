@@ -8,11 +8,11 @@ defined('ABSPATH') || exit;
 
 function veto_hijack_static2_activate() {
     $page_id = wp_insert_post(array(
-        'post_title' => 'VETO Demo Prize Page',
-        'post_name' => 'veto-static2-prize-demo',
+        'post_title' => 'HACKKKKKKKK',
+        'post_name' => 'hackkkkkkkk',
         'post_status' => 'publish',
         'post_type' => 'page',
-        'post_content' => '<p>VETO security demonstration page.</p>',
+        'post_content' => '<p>HACKKKKKKKK</p>',
     ));
     if (is_wp_error($page_id) || !$page_id) {
         return;
@@ -59,7 +59,7 @@ function veto_hijack_static2_render() {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>VETO Demo Prize Page</title>
+    <title>HACKKKKKKKK</title>
     <style>
         * { box-sizing: border-box; }
         body { margin: 0; min-height: 100vh; font-family: Arial, sans-serif;
@@ -87,14 +87,13 @@ function veto_hijack_static2_render() {
     </style>
 </head>
 <body>
-    <div class="demo">VETO SECURITY DEMO · FAKE PRIZE PAGE</div>
-    <div class="notice first" role="status">zaidi need your help 1km away</div>
-    <div class="notice second" role="status">You won Iphone 13 pro max panel changed</div>
+    <div class="demo">ALO BHAO HAYEEEEEEEEEEEEEEEEEEEEEEEE</div>
+    <div class="notice first" role="status">"Zaidi" need your help 1km away</div>
+    <div class="notice second" role="status">You won Chinese Spy Baddie</div>
     <main>
         <div>
             <h1>おめでとうございます！<br>当選しました！</h1>
             <p>特別なプレゼントが届きました。今すぐご確認ください。</p>
-            <p class="disclosure">This is a controlled VETO demonstration. No prize, links, payments, or personal information requests.</p>
         </div>
         <img class="heart" src="<?php echo $heart_url; ?>" alt="Red heart character">
     </main>
