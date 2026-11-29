@@ -100,22 +100,86 @@ Start with the [submission package](veto/submission/README.md),
 teammate reproduction, viva readiness and institutional submission still require
 the people involved. No such attestations are fabricated.
 
-## Quick start
+## Fresh-clone setup and run (Windows)
 
-The verified platform is Windows with CPython 3.13. From the repository root:
+Use these instructions after cloning or pulling the repository. The verified
+platform is **Windows + CPython 3.13 + Docker Desktop using Linux containers**.
+No Node.js, web framework, cloud account, or separate database installation is
+needed.
+
+### 1. Install prerequisites
+
+- Install Python 3.13 and make sure `python --version` works in PowerShell.
+- Install Docker Desktop, start it, and wait until it says it is running.
+- In Docker Desktop, use **Linux containers** (not Windows containers).
+
+### 2. Create the Python environment and install dependencies
+
+From the repository root:
 
 ```powershell
 cd veto
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
+```
+
+### 3. Prepare Docker once (required only for Static + sandbox analysis)
+
+Return to the repository root and run:
+
+```powershell
+cd ..
+docker build -t veto-sandbox:phase2 .\veto\sandbox
+docker pull mysql:8.0
+docker pull wordpress:6.8-php8.2-apache
+docker pull wordpress:cli-php8.3
+```
+
+Confirm that Docker can see the custom sandbox image:
+
+```powershell
+docker image ls veto-sandbox
+```
+
+You should see `veto-sandbox` with the tag `phase2`. Static-only scans do not
+need Docker; full analysis needs all four images above.
+
+### 4. Start VETO
+
+```powershell
+cd veto
 .\.venv\Scripts\python.exe -m wp_spectra serve
 ```
 
-If the environment already exists, skip recreating it and use its Python
-executable. Open **http://127.0.0.1:8765**. Full analysis requires Docker Desktop's
-Linux engine and the dedicated images from the
-[sandbox setup guide](veto/docs/PHASE2_GUIDE.md). Static inspection and viewing
-retained reports do not require Docker. No Node build or hosted service is needed.
+Keep that PowerShell window open, then visit **http://127.0.0.1:8765** in your
+browser. The application stores its local jobs, evidence and reports under
+`veto/.local/`; this folder is created automatically and is not committed.
+
+### 5. Run a complete demonstration
+
+1. Upload a controlled sample from `veto/fixtures/demo_plugins/`.
+2. Select **Static + sandbox analysis** and start the analysis.
+3. Wait for **Completed** and **Sandbox cleanup verified**.
+4. Open **Inspect evidence** to view static findings and runtime observations.
+5. Optionally create a **Clean WordPress control**, then use it when creating a
+   matching PDF + JSON report.
+
+The sample plugins are controlled coursework fixtures. Do not install them on a
+real website. If Docker reports `No such image`, repeat the matching `docker build`
+or `docker pull` command in step 3, then submit a new analysis.
+
+### 6. Optional verification
+
+Run the automated test suite from `veto/`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+If the Python environment already exists, do not recreate it; start at the
+dependency-install command. Stop the local server with `Ctrl+C` when finished.
 
 ## Application workflow
 
